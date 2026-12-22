@@ -97,7 +97,7 @@ export function CTA() {
             <br />
             함께 검토하겠습니다.
           </h2>
-          <p>설치 환경과 운영 목적에 맞는 상담을 준비하고 있습니다.</p>
+          <p>상담에 필요한 현장 정보를 살펴보세요.</p>
         </div>
         <Button href="/contact/" light>
           문의 안내

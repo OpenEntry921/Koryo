@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | 고려다이나믹스",
   },
   description:
-    "고려다이나믹스 기업 홈페이지 초안. 주차관제, CCTV, LED, 소프트웨어 사업과 솔루션 구성 안내.",
+    "고려다이나믹스의 주차관제, CCTV, LED, 소프트웨어 사업과 솔루션을 소개합니다.",
   openGraph: {
     title: "고려다이나믹스",
     description: "효율적인 주차 운영을 위한 통합 관제 솔루션",
@@ -64,7 +64,9 @@ export default function RootLayout({
             <p>{company.address}</p>
             <div className="footer-bottom">
               <small>© {new Date().getFullYear()} KORYO DYNAMICS.</small>
-              <small>기업정보 확인 전 초안 · 영문 표기 확정 예정</small>
+              <small>
+                AI 이미지는 제품과 적용 환경의 이해를 돕기 위한 예시입니다.
+              </small>
               <a href="#main">맨 위로 ↑</a>
             </div>
           </div>

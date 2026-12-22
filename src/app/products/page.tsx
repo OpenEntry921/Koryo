@@ -12,8 +12,8 @@ export default function Products() {
       />
       <div className="container section">
         <Notice>
-          등록 준비용 임시 데이터입니다. 실제 제품명·이미지·사양 및 공급 여부는
-          확인 후 게시됩니다.
+          AI로 제작한 제품군별 예시입니다. 실제 공급 모델의 외관과 구성은 달라질
+          수 있습니다.
         </Notice>
         <ProductCatalog />
       </div>
