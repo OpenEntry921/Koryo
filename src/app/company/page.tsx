@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { company } from "@/data/company";
 import { businesses } from "@/data/solutions";
-import { CTA, Notice, PageIntro, SectionTitle, Arrow } from "@/components/ui";
+import { CTA, PageIntro, SectionTitle, Arrow } from "@/components/ui";
 export const metadata: Metadata = { title: "회사소개" };
 export default function Company() {
   return (
@@ -24,7 +24,6 @@ export default function Company() {
         </nav>
         <section id="overview" className="subsection">
           <SectionTitle eyebrow="OVERVIEW" title="회사개요" />
-          <Notice>산업용 전자장비와 제어반을 표현한 AI 이미지입니다.</Notice>
           <div className="grid two photo-pair">
             {images.company.map((im) => (
               <Media key={im.src} {...im} />

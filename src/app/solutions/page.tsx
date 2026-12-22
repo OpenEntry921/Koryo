@@ -1,15 +1,8 @@
 import { Media } from "@/components/Media";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { solutions, solutionNotice } from "@/data/solutions";
-import {
-  PageIntro,
-  Notice,
-  Arrow,
-  Flow,
-  SectionTitle,
-  CTA,
-} from "@/components/ui";
+import { solutions } from "@/data/solutions";
+import { PageIntro, Arrow, Flow, SectionTitle, CTA } from "@/components/ui";
 export const metadata: Metadata = { title: "솔루션" };
 export default function Solutions() {
   return (
@@ -20,7 +13,6 @@ export default function Solutions() {
         description="주차, 영상, 안내와 관리 시스템의 연결 방식을 살펴보세요."
       />
       <div className="container section">
-        <Notice>{solutionNotice}</Notice>
         <div className="grid two">
           {solutions.map((s, i) => (
             <Link

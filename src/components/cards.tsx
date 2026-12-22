@@ -28,7 +28,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
       />
       <div className="card-body">
         <p className="eyebrow">
-          {p.status === "example" ? "적용 환경 예시 · AI" : p.location}
+          {p.status === "example" ? "적용 환경" : p.location}
         </p>
         <h3>
           {p.name}

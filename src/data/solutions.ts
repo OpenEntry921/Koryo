@@ -99,5 +99,3 @@ export const solutions = (
     },
   ] as const
 ).map((s) => ({ ...s, steps: [...s.steps], images: images.solutions[s.slug] }));
-export const solutionNotice =
-  "AI로 구성한 적용 예시입니다. 장비 연동 방식과 공급 범위는 현장 조건에 따라 달라집니다.";
