@@ -64,13 +64,6 @@ export function PageIntro({
     </section>
   );
 }
-export function Notice({ children }: { children: ReactNode }) {
-  return (
-    <p className="notice">
-      <span aria-hidden="true">ⓘ</span> {children}
-    </p>
-  );
-}
 export function Flow({ steps }: { steps: string[] }) {
   return (
     <ol className="flow">

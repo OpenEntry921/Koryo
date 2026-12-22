@@ -409,22 +409,6 @@ small {
   font-size: 15px;
   font-weight: 600;
 }
-.notice {
-  background: #edf4f9;
-  border-left: 3px solid #5a90b8;
-  padding: 17px 20px;
-  font-size: 13px;
-  line-height: 1.9;
-  color: #44647e;
-  margin: 0 0 32px;
-}
-.system-panel .notice {
-  margin: 0;
-  background: transparent;
-  border: 0;
-  text-align: center;
-  padding-bottom: 0;
-}
 .product-card,
 .project-card {
   display: block;
@@ -1054,9 +1038,6 @@ details[open] summary span {
   }
   .contact-list dd {
     font-size: 16px;
-  }
-  .notice {
-    font-size: 12px;
   }
   .feature-list {
     grid-template-columns: 1fr;

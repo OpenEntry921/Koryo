@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { company } from "@/data/company";
-import { PageIntro, Notice, Arrow, SectionTitle } from "@/components/ui";
+import { PageIntro, Arrow, SectionTitle } from "@/components/ui";
 export const metadata: Metadata = { title: "문의안내" };
 export default function Contact() {
   return (
@@ -23,7 +23,6 @@ export default function Contact() {
               <br />
               미리 정리해 두시면 상담에 도움이 됩니다.
             </p>
-            <Notice>현재 온라인 문의 접수는 운영하지 않습니다.</Notice>
           </div>
           <div>
             <dl className="contact-list">
