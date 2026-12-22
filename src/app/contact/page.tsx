@@ -23,11 +23,7 @@ export default function Contact() {
               <br />
               미리 정리해 두시면 상담에 도움이 됩니다.
             </p>
-            <Notice>
-              대표 연락처 및 실제 수신 방식 확인 중입니다.
-              <br />
-              현재 온라인 문의 접수는 운영하지 않습니다.
-            </Notice>
+            <Notice>현재 온라인 문의 접수는 운영하지 않습니다.</Notice>
           </div>
           <div>
             <dl className="contact-list">
@@ -35,26 +31,22 @@ export default function Contact() {
                 <dt>ADDRESS</dt>
                 <dd>{company.address}</dd>
               </div>
-              <div>
-                <dt>PHONE</dt>
-                <dd>
-                  {company.phone ? (
+              {company.phone && (
+                <div>
+                  <dt>PHONE</dt>
+                  <dd>
                     <a href={`tel:${company.phone}`}>{company.phone}</a>
-                  ) : (
-                    "대표 전화 확인 예정"
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>EMAIL</dt>
-                <dd>
-                  {company.email ? (
+                  </dd>
+                </div>
+              )}
+              {company.email && (
+                <div>
+                  <dt>EMAIL</dt>
+                  <dd>
                     <a href={`mailto:${company.email}`}>{company.email}</a>
-                  ) : (
-                    "이메일 확인 예정"
-                  )}
-                </dd>
-              </div>
+                  </dd>
+                </div>
+              )}
             </dl>
             <a
               className="button"

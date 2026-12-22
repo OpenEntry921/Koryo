@@ -9,12 +9,12 @@ export default function References() {
       <PageIntro
         en="REFERENCES"
         title="설치사례"
-        description="검증된 현장 정보로 솔루션의 적용 모습을 소개합니다."
+        description="시설별 차량 동선과 관제 시스템 구성을 살펴보세요."
       />
       <div className="container section">
         <Notice>
-          공개 승인을 받은 실제 사례가 아직 등록되지 않았습니다. 타사 실적이나
-          현장 사진을 사용하지 않습니다.
+          ‘적용 환경 예시’는 AI로 제작한 이미지이며 실제 납품·시공 실적이
+          아닙니다.
         </Notice>
         <div className="grid three">
           {projects.map((p) => (

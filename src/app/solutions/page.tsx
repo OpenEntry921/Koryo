@@ -1,3 +1,4 @@
+import { Media } from "@/components/Media";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { solutions, solutionNotice } from "@/data/solutions";
@@ -27,6 +28,7 @@ export default function Solutions() {
               key={s.slug}
               href={`/solutions/${s.slug}/`}
             >
+              <Media {...s.images[0]} card kind="landscape" />
               <div className="solution-number">
                 0{i + 1}
                 <Arrow />
@@ -68,7 +70,7 @@ export default function Solutions() {
               ],
               [
                 "설치에는 얼마나 걸리나요?",
-                "현장 조사, 배선·토목 조건과 장비 구성이 확정된 뒤 일정을 협의합니다. 제안서의 타사 일정을 당사 일정으로 안내하지 않습니다.",
+                "현장 조사, 배선·토목 조건과 장비 구성이 확정된 뒤 일정을 협의합니다.",
               ],
               [
                 "사후관리와 원격지원이 제공되나요?",
@@ -76,7 +78,7 @@ export default function Solutions() {
               ],
               [
                 "모바일 앱은 어디서 설치하나요?",
-                "현재 당사 앱이나 다운로드 링크는 확인되지 않았습니다. 모바일 연계는 구조 예시로만 소개합니다.",
+                "모바일 연계는 방문 차량 등록 절차를 설명하기 위한 예시입니다.",
               ],
             ].map(([q, a]) => (
               <details key={q}>

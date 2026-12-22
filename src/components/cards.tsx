@@ -6,15 +6,9 @@ import { Arrow } from "./ui";
 export function ProductCard({ product: p }: { product: Product }) {
   return (
     <Link className="product-card" href={`/products/${p.slug}/`}>
-      <Media
-        src={p.images[0]?.src}
-        alt={p.images[0]?.alt || `${p.category} 이미지 등록 예정`}
-      />
+      <Media {...p.images[0]} card alt={p.images[0]?.alt || p.category} />
       <div className="card-body">
-        <span className="tag">
-          {p.status === "pending" ? "자료 확인 중" : p.category}
-        </span>
-        <p className="muted">{p.category}</p>
+        <p className="muted">{p.subtitle}</p>
         <h3>
           {p.name}
           <Arrow />
@@ -27,13 +21,14 @@ export function ProjectCard({ project: p }: { project: Project }) {
   return (
     <Link className="project-card" href={`/references/${p.slug}/`}>
       <Media
-        src={p.images[0]?.src}
-        alt={p.images[0]?.alt || "설치사례 사진 등록 예정"}
+        {...p.images[0]}
+        card
+        alt={p.images[0]?.alt || "현장 전경"}
         kind="project"
       />
       <div className="card-body">
         <p className="eyebrow">
-          {p.status === "pending" ? "COMING SOON" : p.location}
+          {p.status === "example" ? "적용 환경 예시 · AI" : p.location}
         </p>
         <h3>
           {p.name}

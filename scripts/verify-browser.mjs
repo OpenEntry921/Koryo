@@ -35,14 +35,47 @@ import fs from "node:fs";
     "/products/cctv-led/",
     "/products/accessories/",
     "/references/upcoming/",
+    ...[
+      "apartment",
+      "office",
+      "shopping-mall",
+      "hospital",
+      "public-facility",
+      "logistics",
+      "hotel",
+      "control-center",
+    ].map((slug) => `/references/${slug}/`),
   ];
+  async function checkImages() {
+    await page.evaluate(async () => {
+      await Promise.all(
+        Array.from(document.images, async (img) => {
+          img.loading = "eager";
+          await img.decode();
+          if (!img.naturalWidth || !img.alt.trim()) throw Error(img.src);
+        }),
+      );
+      if (document.querySelector(".placeholder"))
+        throw Error("Unexpected fallback on " + location.pathname);
+    });
+  }
   const results = { routes: [], accessibility: [], errors };
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const route of routes) {
       const response = await page.goto(base + route);
       await page.evaluate(() => document.fonts.ready);
+      await checkImages();
+      if (
+        route.startsWith("/products/") &&
+        route !== "/products/" &&
+        (await page.locator(".product-detail img").count()) < 3
+      )
+        throw Error("Missing gallery " + route);
       const state = await page.evaluate(() => ({
+        loadMs: Math.round(
+          performance.getEntriesByType("navigation")[0].loadEventEnd,
+        ),
         overflow: document.documentElement.scrollWidth > innerWidth,
         h1: document.querySelectorAll("h1").length,
         emptyLinks: [...document.querySelectorAll("a")].filter(
@@ -123,8 +156,10 @@ import fs from "node:fs";
     throw Error("unverified contact active");
   results.contact = "passed";
   await page.goto(base);
+  await checkImages();
   await page.screenshot({ path: "work/home-mobile.png", fullPage: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await checkImages();
   await page.screenshot({ path: "work/home-desktop.png", fullPage: true });
   const hrefs = new Set();
   for (const route of routes) {
