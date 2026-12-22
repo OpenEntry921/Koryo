@@ -3,10 +3,14 @@ import Image from "next/image";
 import { useState } from "react";
 export function Media({
   src,
+  thumbnail,
+  card,
   alt,
   kind = "product",
 }: {
   src?: string;
+  thumbnail?: string;
+  card?: boolean;
   alt: string;
   kind?: string;
 }) {
@@ -15,12 +19,15 @@ export function Media({
     <div className={`media ${kind}`}>
       {src && !failed ? (
         <Image
-          src={src}
+          src={card && thumbnail ? thumbnail : src}
           alt={alt}
           fill
-          sizes="(max-width: 700px) 100vw, 50vw"
+          preload={kind === "hero-photo"}
+          sizes={
+            kind === "hero-photo" ? "100vw" : "(max-width: 780px) 100vw, 50vw"
+          }
           onError={() => setFailed(true)}
-          style={{ objectFit: "contain" }}
+          style={{ objectFit: kind === "product" ? "contain" : "cover" }}
         />
       ) : (
         <div className="placeholder" role="img" aria-label={alt}>
@@ -31,8 +38,7 @@ export function Media({
             <circle cx="98" cy="131" r="4" />
             <path d="M191 150v-37h25v37m-20-37v-13h15v13M48 157h204" />
           </svg>
-          <span>IMAGE COMING SOON</span>
-          <small>이미지 등록 예정 · 개념 일러스트</small>
+          <small>이미지를 불러올 수 없습니다</small>
         </div>
       )}
     </div>

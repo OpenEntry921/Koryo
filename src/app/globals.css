@@ -250,6 +250,7 @@ small {
   display: none;
 }
 .hero {
+  position: relative;
   background: var(--navy);
   color: white;
   overflow: hidden;
@@ -295,21 +296,6 @@ small {
   color: #b9cfdf;
   margin-top: 50px;
 }
-.parking-scene {
-  position: relative;
-  margin: 0 -110px 0 -70px;
-}
-.parking-scene svg {
-  width: 100%;
-  display: block;
-}
-.scene-caption {
-  position: absolute;
-  bottom: 5%;
-  right: 14%;
-  font-size: 9px;
-  color: #b5cbdc;
-}
 .hero-bottom {
   border-top: 1px solid #ffffff20;
 }
@@ -335,17 +321,6 @@ small {
 }
 .business-card:hover {
   background: var(--gray);
-}
-.business-number {
-  font-size: 11px;
-  color: #526b80;
-}
-.line-symbol {
-  font-size: 48px;
-  font-weight: 300;
-  line-height: 1;
-  margin: 28px 0;
-  color: var(--blue);
 }
 .business-card small {
   font-size: 9px;
@@ -463,7 +438,7 @@ small {
 }
 .media {
   position: relative;
-  aspect-ratio: 1.4;
+  aspect-ratio: 4 / 3;
   background: linear-gradient(140deg, #f0f4f7, #e5edf3);
   overflow: hidden;
 }
@@ -515,37 +490,6 @@ small {
 .project {
   aspect-ratio: 1.8;
   background: linear-gradient(135deg, #dce7ee, #edf3f7);
-}
-.reference-preview {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-.reference-preview .project-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.reference-preview .project-card .media {
-  aspect-ratio: auto;
-  height: 100%;
-  min-height: 260px;
-}
-.reference-preview .card-body h3 {
-  font-size: 20px;
-}
-.reference-preview .card-body p {
-  font-size: 12px;
-}
-.big-outline {
-  display: block;
-  color: #8fa9bd;
-  font-size: 60px;
-  line-height: 1;
-  margin-bottom: 22px;
-}
-.reference-note .button {
-  margin-top: 12px;
 }
 .cta {
   background: var(--navy);
@@ -907,16 +851,6 @@ details[open] summary span {
   .split {
     gap: 40px;
   }
-  .reference-preview {
-    gap: 35px;
-  }
-  .reference-preview .project-card {
-    display: block;
-  }
-  .reference-preview .project-card .media {
-    min-height: 0;
-    aspect-ratio: 1.8;
-  }
   .hero h1 {
     font-size: 46px;
   }
@@ -1001,13 +935,6 @@ details[open] summary span {
   .hero-scroll {
     display: none;
   }
-  .parking-scene {
-    margin: -45px -30px -5px 70px;
-  }
-  .scene-caption {
-    font-size: 8px;
-    right: 11%;
-  }
   .hero-bottom .container {
     flex-wrap: wrap;
     gap: 13px 20px;
@@ -1058,26 +985,6 @@ details[open] summary span {
   }
   .flow strong {
     font-size: 13px;
-  }
-  .reference-preview {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .reference-preview .project-card {
-    display: grid;
-  }
-  .reference-preview .project-card .media {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-  .reference-note {
-    padding: 10px 0;
-  }
-  .big-outline {
-    display: none;
-  }
-  .reference-note h3 {
-    font-size: 23px;
   }
   .cta {
     padding-block: 50px;
@@ -1171,9 +1078,6 @@ details[open] summary span {
   .hero .eyebrow {
     font-size: 8px;
   }
-  .parking-scene {
-    margin: -5px -25px 0 15px;
-  }
   .hero-sub {
     font-size: 16px;
   }
@@ -1194,10 +1098,6 @@ details[open] summary span {
   .business-card small {
     font-size: 8px;
   }
-  .business-card .line-symbol {
-    font-size: 40px;
-    margin: 20px 0;
-  }
   .three {
     grid-template-columns: 1fr;
   }
@@ -1216,13 +1116,6 @@ details[open] summary span {
   }
   .section-heading .eyebrow {
     margin-bottom: 12px;
-  }
-  .reference-preview .project-card {
-    display: block;
-  }
-  .reference-preview .project-card .media {
-    aspect-ratio: 1.8;
-    height: auto;
   }
   .brand {
     font-size: 16px;
@@ -1270,5 +1163,83 @@ details[open] summary span {
   }
   * {
     transition: none !important;
+  }
+}
+.hero .hero-photo {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #05192ef7 0%,
+      #05192ed9 24%,
+      #05192e8c 44%,
+      #05192e08 73%
+    ),
+    linear-gradient(transparent 70%, #05192eb0);
+}
+.hero-bottom {
+  position: relative;
+  background: #061e35ee;
+}
+.photo-label {
+  position: absolute;
+  bottom: 22px;
+  right: 0;
+  color: white;
+  font-size: 12px;
+  background: #071e34cf;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+.media.landscape {
+  aspect-ratio: 8/5;
+}
+.business-card .media,
+.solution-card .media {
+  margin-bottom: 22px;
+}
+.solution-number {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+.photo-pair {
+  margin-bottom: 48px;
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.65;
+}
+.product-detail .gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 780px) {
+  .hero .hero-photo {
+    top: auto;
+    bottom: 0;
+    height: clamp(350px, 70vw, 500px);
+  }
+  .hero-photo img {
+    object-position: 78% center;
+  }
+  .hero-photo::after {
+    background: linear-gradient(var(--navy), transparent 45%);
+  }
+  .hero-inner {
+    padding-bottom: clamp(240px, 48vw, 350px);
+  }
+  .photo-label {
+    bottom: 12px;
   }
 }

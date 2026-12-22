@@ -1,3 +1,4 @@
+import { Media } from "@/components/Media";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { solutions, solutionNotice } from "@/data/solutions";
@@ -34,6 +35,14 @@ export default async function SolutionDetail({
       <PageIntro en={s.en} title={s.name} description={s.description} />
       <div className="container section">
         <Notice>{solutionNotice}</Notice>
+        <div className="grid two photo-pair">
+          {s.images.map((im) => (
+            <figure key={im.src}>
+              <Media {...im} kind="landscape" />
+              <figcaption>{im.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
         <SectionTitle eyebrow="SYSTEM FLOW" title="시스템 구성 흐름" />
         <Flow steps={s.steps} />
         <section className="subsection">
@@ -43,9 +52,6 @@ export default async function SolutionDetail({
               <div className="simple-card" key={f}>
                 <p className="eyebrow">0{i + 1}</p>
                 <h3>{f}</h3>
-                <p className="muted">
-                  세부 기능 및 적용 조건은 실제 공급 자료 확인 후 확정됩니다.
-                </p>
               </div>
             ))}
           </div>

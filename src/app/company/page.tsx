@@ -1,3 +1,5 @@
+import { images } from "@/data/images";
+import { Media } from "@/components/Media";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { company } from "@/data/company";
@@ -22,11 +24,16 @@ export default function Company() {
         </nav>
         <section id="overview" className="subsection">
           <SectionTitle eyebrow="OVERVIEW" title="회사개요" />
-          <Notice>{company.status} / 영문명은 임시 표기입니다.</Notice>
+          <Notice>산업용 전자장비와 제어반을 표현한 AI 이미지입니다.</Notice>
+          <div className="grid two photo-pair">
+            {images.company.map((im) => (
+              <Media key={im.src} {...im} />
+            ))}
+          </div>
           <dl className="info-table">
             {[
               ["회사명", company.name],
-              ["영문명", company.englishName + " (확정 필요)"],
+
               ["대표자", company.representative],
               ["설립일", company.established],
               ["업종", company.industry],
@@ -59,19 +66,15 @@ export default function Company() {
         </section>
         <section id="history" className="subsection">
           <SectionTitle eyebrow="HISTORY" title="회사 연혁" />
-          <div className="empty-panel">
-            <h3>확인된 연혁을 준비하고 있습니다.</h3>
-            <p>
-              설립일은 위 회사개요에서 안내합니다. 창업 이력 및 주요 연혁은 증빙
-              확인 후 공개됩니다.
-            </p>
-          </div>
+          <p className="lead">
+            {company.established} · {company.name} 설립
+          </p>
         </section>
         <section id="technology" className="subsection">
           <SectionTitle
             eyebrow="TECHNOLOGY"
             title="기술 검토 분야"
-            description="실제 보유 기술과 인증은 증빙 확인 후 게시합니다."
+            description="장비에서 운영 화면까지 연결되는 지점을 살펴보세요."
           />
           <div className="grid three">
             {[
@@ -83,8 +86,13 @@ export default function Company() {
                 <p className="eyebrow">0{i + 1}</p>
                 <h3>{t}</h3>
                 <p className="muted">
-                  적용환경과 운영 목적에 따른 검토 항목입니다. 구체적 수행
-                  범위는 확인이 필요합니다.
+                  {
+                    [
+                      "차로 폭, 차량 감지 위치와 배선 경로",
+                      "카메라 시야와 운전자의 안내판 시인성",
+                      "운영 권한과 차량 이력 조회 절차",
+                    ][i]
+                  }
                 </p>
               </div>
             ))}

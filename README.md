@@ -2,13 +2,15 @@
 
 Next.js App Router + TypeScript + Tailwind CSS 4 기반 정적 홈페이지입니다. 서버 API, DB, 인증, 관리자, 결제, 문의 전송 기능이 없습니다. 영문 표기는 임시이며 회사정보는 공개 전 확인해야 합니다. 현재 robots.txt는 초안 보호를 위해 전체 크롤링을 차단합니다.
 
+[시각 개선 전후 및 검증 결과](docs/visual-review.md) · [이미지 목록과 교체 안내](docs/image-assets.md)
+
 ## 실행 및 검증
 
 Node.js 22 LTS 권장 (`.nvmrc`), 지원 범위 22–24. 개발환경 검증 버전은 Node 24.22.1입니다.
 
 ```sh
-npm install
-cp .env.example .env.local
+npm ci
+cp -n .env.example .env.local
 npm run dev
 npm run lint
 npm run build
@@ -20,10 +22,10 @@ npm start
 ## 화면 및 파일 구조
 
 - `/`: 히어로, 회사 요약, 4개 사업 카드, 시스템 흐름, 제품 분류, 사례 예고, 문의 CTA
-- `/company/`: 회사개요, 사업영역, 연혁 등록 대기, 기술 검토 분야, 위치
+- `/company/`: 회사개요, 사업영역, 설립일, 기술 검토 분야, 위치
 - `/solutions/` 및 `/solutions/[slug]/`: 6개 솔루션, 연결형 구성도, 설치 검토 절차, 기술지원 FAQ
 - `/products/` 및 `/products/[slug]/`: 카테고리 필터, 대표이미지, 갤러리, 특징, 적용환경, 사양표, 연관 분류
-- `/references/` 및 `/references/[slug]/`: 설치사례 목록 및 상세 템플릿
+- `/references/` 및 `/references/[slug]/`: 적용 환경 예시 8종과 상세 화면
 - `/contact/`: 주소·지도, 확인된 값이 있을 때만 전화·이메일 링크. 문의폼 없음
 - `src/data/company.ts`: 회사 기본정보와 연락처
 - `src/data/navigation.ts`: 메뉴
@@ -31,7 +33,7 @@ npm start
 - `src/data/products.ts`: 제품 타입과 제품 목록
 - `src/data/projects.ts`: 설치사례 타입과 목록
 - `src/components/`: 헤더, 미디어 fallback, 카드, 제품 필터, 구성도, 공통 UI
-- `public/images/{products,solutions,projects,company}`: 교체 이미지 저장 경로
+- `public/images/{hero,products,solutions,projects,company}`: 교체 이미지 저장 경로
 - `docs/verification.md`: 검증 결과와 한계
 
 ## 제품 등록·이미지 교체
@@ -53,17 +55,17 @@ npm start
     { src: '/images/products/unique-slug.webp', alt: '실제 이미지의 외형과 용도를 설명' },
     { src: '/images/products/unique-slug-side.webp', alt: '제품 측면' }
   ],
-  status: 'pending' // 모든 정보 확인 후에만 'verified'
+  status: 'example' // 모든 정보 확인 후에만 'verified'
 }
 ```
 
-현재 6개 분류는 `categories.map`으로 생성한 명시적 임시 항목입니다. 실제 등록 시 `products` 배열을 위 형식의 객체 목록으로 교체하면 됩니다. `categories`에 분류를 추가하면 필터가 자동 반영됩니다. 제품 수·이름·사진은 카드와 상세 라우트에 자동 반영됩니다. `images[0]`이 대표 이미지이고 나머지가 갤러리입니다. 이미지가 없거나 경로가 잘못되면 자체 SVG placeholder를 표시합니다. 사진에 제품명·모델명을 합성하지 마세요.
+현재 6개 분류는 `profiles` 순서에 따라 `categories`와 연결합니다. [이미지 관리표](docs/image-assets.md)와 `src/data/images.ts`에서 원본과 카드용 thumbnail을 관리합니다. 실제 등록 시 `products` 배열을 위 형식의 객체 목록으로 교체하면 됩니다. `categories`에 분류를 추가하면 필터가 자동 반영됩니다. 제품 수·이름·사진은 카드와 상세 라우트에 자동 반영됩니다. `images[0]`이 대표 이미지이고 나머지가 갤러리입니다. 이미지가 없거나 경로가 잘못되면 자체 SVG placeholder를 표시합니다. 사진에 제품명·모델명을 합성하지 마세요.
 
 정적 배포의 Next 이미지 서버를 사용하지 않으므로 원본을 미리 최적화하세요. WebP/AVIF 권장, 대표이미지 긴 변 1200px 내외·약 200KB 이하 권장. `next/image`의 크기 예약과 지연 로딩을 사용하며, 외부 이미지 서비스 의존은 없습니다. 가능한 한 `/images/` 내부 경로만 사용하세요.
 
 ## 설치사례와 회사정보
 
-`src/data/projects.ts`에 고유 `id`, `slug`, 현장명 `name`, 위치 `location`, 적용 솔루션 `solutions`, 이미지 `images`, 설명 `description`, 상태 `status`를 입력합니다. 실제 고객 공개 승인을 받은 경우만 `approved`로 등록합니다. 현재 `upcoming`은 실제 현장이 아닌 상세 템플릿입니다. 실제 사례 등록 시 이 임시 항목은 배열에서 제외하세요.
+`src/data/projects.ts`에 고유 `id`, `slug`, 현장명 `name`, 위치 `location`, 적용 솔루션 `solutions`, 이미지 `images`, 설명 `description`, 상태 `status`를 입력합니다. 실제 고객 공개 승인을 받은 경우만 `approved`로 등록합니다. 환경 예시는 `example`로 구분합니다. 기존 `upcoming` 주소는 목록을 표시합니다.
 
 회사정보는 `company.ts`에서 수정합니다. `phone`, `email`은 현재 빈 문자열이며 링크를 만들지 않습니다. 공식 확인 후에만 값을 채우세요. 추후 전송 기능 도입 시 실제 수신·오류 처리 및 개인정보 수집 안내를 함께 구현해야 합니다.
 
@@ -88,8 +90,8 @@ npm start
 - 회사 영문명, 대표자, 설립일, 주소, 사업분야의 최신 공식 확인 필요
 - 대표 전화·이메일·공식 로고 원본 미확인. 헤더는 임시 텍스트 워드마크
 - 제품 6개 분류 전체: 제품명·모델·특징·적용환경·사양·실제 공급 여부 확인 예정
-- 설치사례 1개: `upcoming` 등록 예정 템플릿, 실제 실적 없음
-- 메인 SVG는 자체 작성한 주차장 구성 개념도, 모든 placeholder도 자체 SVG/CSS
+- 적용 환경 8개, 공개 승인된 설치사례 없음
+- AI 예시 41컷 및 파생 썸네일 24개, 로딩 오류 시 SVG 대체 표시
 - 사원수, 매출, 특허, 인증, 수주실적, 고객사, 후기는 게시하지 않음
 - 폰트는 `@fontsource/noto-sans-kr`의 Noto Sans KR을 자체 호스팅하며 패키지에 포함된 SIL OFL 라이선스 적용
 

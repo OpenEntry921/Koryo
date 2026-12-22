@@ -31,31 +31,33 @@ export default async function Reference({
         description={p.description}
       />
       <div className="container section narrow">
-        {p.status === "pending" && (
-          <Notice>사례 등록용 템플릿이며 실제 설치실적이 아닙니다.</Notice>
+        {p.status === "example" && (
+          <Notice>
+            AI로 제작한 적용 환경 예시입니다. 실제 시공 현장이 아닙니다.
+          </Notice>
         )}
         <Media
           src={p.images[0]?.src}
-          alt={p.images[0]?.alt || "승인된 현장 사진 등록 예정"}
+          alt={p.images[0]?.alt || "시설 전경"}
           kind="project"
         />
         <dl className="info-table">
           <div>
-            <dt>현장명</dt>
+            <dt>시설 유형</dt>
             <dd>{p.name}</dd>
           </div>
+          {p.status === "approved" && (
+            <div>
+              <dt>위치</dt>
+              <dd>{p.location}</dd>
+            </div>
+          )}
           <div>
-            <dt>위치</dt>
-            <dd>{p.location}</dd>
-          </div>
-          <div>
-            <dt>적용 솔루션</dt>
-            <dd>
-              {p.solutions.length ? p.solutions.join(", ") : "확인 후 등록"}
-            </dd>
+            <dt>관련 솔루션</dt>
+            <dd>{p.solutions.join(", ")}</dd>
           </div>
         </dl>
-        <p className="lead">{p.description}</p>
+
         <div className="gallery">
           {p.images.slice(1).map((im) => (
             <Media key={im.src} src={im.src} alt={im.alt} />

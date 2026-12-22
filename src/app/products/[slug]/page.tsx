@@ -15,7 +15,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const p = products.find((p) => p.slug === slug);
-  return { title: p ? `${p.category} · ${p.name}` : "제품" };
+  return { title: p ? p.name : "제품" };
 }
 export default async function ProductDetail({
   params,
@@ -30,34 +30,35 @@ export default async function ProductDetail({
       <PageIntro
         en="PRODUCT DETAIL"
         title={p.category}
-        description="제품 정보 및 상세 사양 안내"
+        description="제품의 역할과 현장별 선택 기준"
       />
       <div className="container section">
-        {p.status === "pending" && (
+        {p.status === "example" && (
           <Notice>
-            미확인 임시 제품 데이터입니다. 실제 판매·공급 제품을 의미하지
-            않습니다.
+            AI로 제작한 제품 유형과 설치 예시입니다. 실제 판매 모델과 다를 수
+            있습니다.
           </Notice>
         )}
         <div className="split product-detail">
           <div>
             <Media
               src={p.images[0]?.src}
-              alt={p.images[0]?.alt || `${p.category} 대표 이미지 등록 예정`}
+              alt={p.images[0]?.alt || p.category}
             />
             <div className="gallery" aria-label="제품 이미지 갤러리">
-              {p.images.length > 1 ? (
-                p.images
-                  .slice(1)
-                  .map((im) => <Media key={im.src} src={im.src} alt={im.alt} />)
-              ) : (
-                <p className="muted">추가 이미지 등록 예정</p>
-              )}
+              {p.images.slice(1).map((im, i) => (
+                <figure key={im.src}>
+                  <Media {...im} />
+                  <figcaption>
+                    {i === 0 ? "장비 상세" : "설치 환경"} · {im.alt}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
           <div>
             <span className="tag">
-              {p.status === "pending" ? "자료 확인 중" : p.category}
+              {p.status === "example" ? "제품 분류" : p.category}
             </span>
             <h2>{p.name}</h2>
             <p className="lead">{p.subtitle}</p>
@@ -66,7 +67,7 @@ export default async function ProductDetail({
           </div>
         </div>
         <section className="subsection">
-          <SectionTitle eyebrow="FEATURES" title="제품 특징" />
+          <SectionTitle eyebrow="FEATURES" title="선택 시 검토 항목" />
           <ul className="feature-list">
             {p.features.map((f) => (
               <li key={f}>{f}</li>
@@ -76,33 +77,35 @@ export default async function ProductDetail({
         <section className="subsection">
           <SectionTitle eyebrow="APPLICATION" title="적용환경" />
           <ul className="feature-list">
-            {(p.applicationEnvironments || ["적용환경 확인 예정"]).map(
+            {(p.applicationEnvironments || ["다양한 현장"]).map(
               (environment) => (
                 <li key={environment}>{environment}</li>
               ),
             )}
           </ul>
         </section>
-        <section className="subsection">
-          <SectionTitle eyebrow="SPECIFICATIONS" title="제품 사양" />
-          <table className="spec-table">
-            <caption>{p.category} 사양 안내</caption>
-            <thead>
-              <tr>
-                <th scope="col">항목</th>
-                <th scope="col">내용</th>
-              </tr>
-            </thead>
-            <tbody>
-              {p.specifications.map((s) => (
-                <tr key={s.label}>
-                  <th scope="row">{s.label}</th>
-                  <td>{s.value}</td>
+        {p.specifications.length > 0 && (
+          <section className="subsection">
+            <SectionTitle eyebrow="SPECIFICATIONS" title="제품 사양" />
+            <table className="spec-table">
+              <caption>{p.category} 사양 안내</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">내용</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
+              </thead>
+              <tbody>
+                {p.specifications.map((s) => (
+                  <tr key={s.label}>
+                    <th scope="row">{s.label}</th>
+                    <td>{s.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
         <section className="subsection">
           <SectionTitle
             eyebrow="RELATED CATEGORIES"
