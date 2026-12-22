@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import { Media } from "@/components/Media";
-import { PageIntro, Notice, Button } from "@/components/ui";
+import { PageIntro, Button } from "@/components/ui";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -26,16 +26,11 @@ export default async function Reference({
   return (
     <>
       <PageIntro
-        en="PROJECT DETAIL"
+        en={p.status === "example" ? "APPLICATION" : "PROJECT DETAIL"}
         title={p.name}
         description={p.description}
       />
       <div className="container section narrow">
-        {p.status === "example" && (
-          <Notice>
-            AI로 제작한 적용 환경 예시입니다. 실제 시공 현장이 아닙니다.
-          </Notice>
-        )}
         <Media
           src={p.images[0]?.src}
           alt={p.images[0]?.alt || "시설 전경"}
@@ -43,7 +38,7 @@ export default async function Reference({
         />
         <dl className="info-table">
           <div>
-            <dt>시설 유형</dt>
+            <dt>{p.status === "example" ? "적용 환경" : "현장명"}</dt>
             <dd>{p.name}</dd>
           </div>
           {p.status === "approved" && (

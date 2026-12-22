@@ -1,15 +1,8 @@
 import Link from "next/link";
-import { businesses, solutionNotice } from "@/data/solutions";
+import { businesses } from "@/data/solutions";
 import { products } from "@/data/products";
 import { projects } from "@/data/projects";
-import {
-  Arrow,
-  Button,
-  CTA,
-  Flow,
-  Notice,
-  SectionTitle,
-} from "@/components/ui";
+import { Arrow, Button, CTA, Flow, SectionTitle } from "@/components/ui";
 import { ProductCard, ProjectCard } from "@/components/cards";
 import { images } from "@/data/images";
 import { Media } from "@/components/Media";
@@ -40,7 +33,6 @@ export default function Home() {
               SCROLL TO EXPLORE ↓
             </a>
           </div>
-          <span className="photo-label">AI 구성 예시</span>
         </div>
         <div className="hero-bottom">
           <div className="container">
@@ -126,7 +118,6 @@ export default function Home() {
                 "통합 운영 관리",
               ]}
             />
-            <Notice>{solutionNotice}</Notice>
           </div>
         </div>
       </section>
@@ -135,7 +126,7 @@ export default function Home() {
           <SectionTitle
             eyebrow="PRODUCT LINEUP"
             title="현장 구성에 필요한 제품 분류"
-            description="장비별 역할과 설치 시 고려할 점을 살펴보세요. 이미지는 AI로 제작한 예시입니다."
+            description="장비별 역할과 설치 시 고려할 점을 살펴보세요."
             href="/products/"
           />
           <div className="grid three">
@@ -150,7 +141,7 @@ export default function Home() {
           <SectionTitle
             eyebrow="APPLICATIONS"
             title="현장으로 이어지는 솔루션"
-            description="시설 유형별 적용 예시입니다. AI 이미지는 실제 시공 실적과 구분됩니다."
+            description="시설 유형별로 차량 동선과 관제 방식을 살펴보세요."
             href="/references/"
           />
           <div className="grid three">

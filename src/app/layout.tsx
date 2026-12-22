@@ -64,9 +64,6 @@ export default function RootLayout({
             <p>{company.address}</p>
             <div className="footer-bottom">
               <small>© {new Date().getFullYear()} KORYO DYNAMICS.</small>
-              <small>
-                AI 이미지는 제품과 적용 환경의 이해를 돕기 위한 예시입니다.
-              </small>
               <a href="#main">맨 위로 ↑</a>
             </div>
           </div>

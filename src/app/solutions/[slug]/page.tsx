@@ -1,15 +1,8 @@
 import { Media } from "@/components/Media";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { solutions, solutionNotice } from "@/data/solutions";
-import {
-  PageIntro,
-  Notice,
-  Flow,
-  CTA,
-  SectionTitle,
-  Arrow,
-} from "@/components/ui";
+import { solutions } from "@/data/solutions";
+import { PageIntro, Flow, CTA, SectionTitle, Arrow } from "@/components/ui";
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
 }
@@ -34,7 +27,6 @@ export default async function SolutionDetail({
     <>
       <PageIntro en={s.en} title={s.name} description={s.description} />
       <div className="container section">
-        <Notice>{solutionNotice}</Notice>
         <div className="grid two photo-pair">
           {s.images.map((im) => (
             <figure key={im.src}>

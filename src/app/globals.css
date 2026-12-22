@@ -1188,16 +1188,6 @@ details[open] summary span {
   position: relative;
   background: #061e35ee;
 }
-.photo-label {
-  position: absolute;
-  bottom: 22px;
-  right: 0;
-  color: white;
-  font-size: 12px;
-  background: #071e34cf;
-  padding: 5px 10px;
-  border-radius: 4px;
-}
 .media.landscape {
   aspect-ratio: 8/5;
 }
@@ -1238,8 +1228,5 @@ figcaption {
   }
   .hero-inner {
     padding-bottom: clamp(240px, 48vw, 350px);
-  }
-  .photo-label {
-    bottom: 12px;
   }
 }

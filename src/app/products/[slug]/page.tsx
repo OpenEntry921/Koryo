@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { products } from "@/data/products";
 import { Media } from "@/components/Media";
 import { ProductCard } from "@/components/cards";
-import { Button, Notice, PageIntro, SectionTitle } from "@/components/ui";
+import { Button, PageIntro, SectionTitle } from "@/components/ui";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -33,12 +33,6 @@ export default async function ProductDetail({
         description="제품의 역할과 현장별 선택 기준"
       />
       <div className="container section">
-        {p.status === "example" && (
-          <Notice>
-            AI로 제작한 제품 유형과 설치 예시입니다. 실제 판매 모델과 다를 수
-            있습니다.
-          </Notice>
-        )}
         <div className="split product-detail">
           <div>
             <Media
